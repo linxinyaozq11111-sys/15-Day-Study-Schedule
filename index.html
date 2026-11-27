@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>六级 15 天冲刺规划表</title>
+<style>
+  :root{
+    --bg:#f5f6fa;
+    --card:#ffffff;
+    --text:#1f2430;
+    --muted:#6b7280;
+    --line:#e5e7eb;
+    --soft:#f8f9fc;
+    --primary:#4f46e5;
+    --green:#16a34a;
+    --red:#ef4444;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);line-height:1.55;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .app{max-width:1280px;margin:0 auto;padding:28px 20px 60px}
+
+  .hero{background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);color:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 10px 30px rgba(79,70,229,.18)}
+  .hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.3px}
+  .hero p{margin:0;opacity:.92;font-size:14px}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:5px 11px;border-radius:999px;font-size:13px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:18px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .toolbar-left label{font-size:13px;color:var(--muted)}
+  input[type=date]{border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:13px;color:var(--text);background:#fff;outline:none}
+  input[type=date]:focus{border-color:var(--primary)}
+  .stats{display:flex;gap:10px;flex-wrap:wrap}
+  .stat{background:var(--soft);border-radius:10px;padding:8px 12px;min-width:92px;text-align:center}
+  .stat b{display:block;font-size:18px;color:var(--primary);line-height:1.2}
+  .stat span{font-size:12px;color:var(--muted)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  button{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:9px;padding:8px 13px;font-size:13px;cursor:pointer;transition:.15s}
+  button:hover{border-color:var(--primary);color:var(--primary)}
+  button.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+  button.primary:hover{background:#4338ca;color:#fff}
+  button.danger:hover{border-color:var(--red);color:var(--red)}
+
+  .rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+  .rule{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px}
+  .rule b{color:var(--primary)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .legend span{font-size:12px;padding:3px 9px;border-radius:999px}
+
+  .overall{margin-top:14px}
+  .overall-bar{height:9px;background:#e9ecf5;border-radius:999px;overflow:hidden}
+  .overall-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#4f46e5);transition:width .3s}
+  .overall-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+
+  .table-wrap{margin-top:18px;overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  table{width:100%;min-width:1080px;border-collapse:collapse}
+  thead th{background:var(--soft);text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:12px 14px;border-bottom:1px solid var(--line)}
+  tbody td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr.today{background:#fffdf3}
+  .day-cell{width:120px}
+  .day-num{font-weight:700;font-size:15px}
+  .day-num em{font-style:normal;font-size:11px;color:#b45309;background:#fef3c7;padding:1px 6px;border-radius:999px;margin-left:6px}
+  .day-date{color:var(--muted);font-size:12px;margin-top:2px}
+  .day-min{color:var(--primary);font-size:12px;margin-top:6px}
+  .focus-cell{width:170px;color:#374151}
+  .task-cell{min-width:420px}
+  .task{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px dashed #eef0f5;cursor:pointer}
+  .task:last-child{border-bottom:none}
+  .task input{margin-top:3px;width:15px;height:15px;accent-color:var(--primary);flex:none;cursor:pointer}
+  .cat{flex:none;font-size:11px;padding:2px 7px;border-radius:6px;font-weight:600;white-space:nowrap}
+  .time{flex:none;font-size:11px;color:var(--muted);background:#f3f4f6;padding:2px 6px;border-radius:6px;white-space:nowrap}
+  .txt{flex:1}
+  .task.done .txt{text-decoration:line-through;color:#9ca3af}
+  .note-cell{width:230px}
+  textarea{width:100%;min-height:78px;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:12px;font-family:inherit;color:var(--text);background:#fff;outline:none}
+  textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,.08)}
+  .prog-cell{width:110px}
+  .pbar{height:6px;background:#e9ecf5;border-radius:999px;overflow:hidden}
+  .pbar i{display:block;height:100%;background:var(--primary)}
+  .pnum{display:block;font-size:12px;color:var(--muted);margin-top:5px}
+  .prog-cell.full .pbar i{background:#22c55e}
+  .prog-cell.full .pnum{color:var(--green);font-weight:600}
+
+  .word{background:#eff6ff;color:#2563eb}
+  .listen{background:#f5f3ff;color:#7c3aed}
+  .read{background:#f0fdfa;color:#0d9488}
+  .write{background:#fffbeb;color:#d97706}
+  .trans{background:#fdf2f8;color:#db2777}
+  .mix{background:#eef2ff;color:#4f46e5}
+  .tail{background:#f1f5f9;color:#64748b}
+
+  footer{margin-top:16px;font-size:12px;color:var(--muted);text-align:center}
+  #savedTip{position:fixed;right:22px;bottom:22px;background:#111827;color:#fff;padding:8px 14px;border-radius:9px;font-size:12px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:99}
+  #savedTip.show{opacity:1;transform:none}
+
+  @media print{
+    body{background:#fff}
+    .hero{box-shadow:none}
+    .toolbar,.actions,#savedTip,footer{display:none!important}
+    .card,.table-wrap{box-shadow:none}
+    table{min-width:0}
+    textarea{border:none;resize:none;min-height:60px}
+    .app{padding:0;max-width:none}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <h1>六级 15 天冲刺规划表</h1>
+    <p>每日总时长 1.5–2h ｜ 目标 425 过线 ｜ 只刷真题，优先听力 + 仔细阅读，选词填空随缘</p>
+    <div class="hero-tags">
+      <span class="tag">单数日：背写作模板</span>
+      <span class="tag">双数日：积累翻译词组</span>
+      <span class="tag">固定模块：高频词 + 听力 + 仔细阅读</span>
+      <span class="tag">计划总时长约 30 小时</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <label for="startDate">开始日期</label>
+        <input type="date" id="startDate">
+        <button id="todayBtn" type="button">定位今天</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="statTasks">0/0</b><span>任务完成</span></div>
+        <div class="stat"><b id="statDays">0/15</b><span>全天达标</span></div>
+        <div class="stat"><b id="statNotes">0/15</b><span>已写反思</span></div>
+        <div class="stat"><b id="statPercent">0%</b><span>总进度</span></div>
+      </div>
+      <div class="actions">
+        <button id="exportBtn" type="button" class="primary">导出学习记录</button>
+        <button id="printBtn" type="button">打印表格</button>
+        <button id="resetBtn" type="button" class="danger">重置进度</button>
+      </div>
+    </div>
+    <div class="overall">
+      <div class="overall-bar"><i id="overallBar"></i></div>
+      <div class="overall-meta"><span>整体完成度</span><span id="overallText">0 / 0 项任务</span></div>
+    </div>
+    <div class="rules-grid">
+      <div class="rule"><b>轮换规则</b>：单数日主攻写作模板，双数日主攻翻译词组，写作 / 翻译交替推进。</div>
+      <div class="rule"><b>刷题范围</b>：全程只用真题；优先听力与仔细阅读，选词填空不投入过多时间。</div>
+      <div class="rule"><b>每日结构</b>：高频词 30min + 听力 35min + 仔细阅读 40min + 写作或翻译 20min。</div>
+      <div class="rule"><b>收尾动作</b>：每天结束整理错题、记录生词；复盘日不做新题，只查漏补缺。</div>
+    </div>
+    <div class="legend">
+      <span class="word">高频词</span><span class="listen">听力</span><span class="read">阅读</span>
+      <span class="write">写作</span><span class="trans">翻译</span><span class="mix">写作+翻译</span><span class="tail">收尾/提醒</span>
+    </div>
+  </section>
+
+  <section class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>天数 / 日期</th>
+          <th>今日重点</th>
+          <th>任务清单（逐项勾选）</th>
+          <th>每日总结与反思</th>
+          <th>完成度</th>
+        </tr>
+      </thead>
+      <tbody id="planBody"></tbody>
+    </table>
+  </section>
+
+  <footer>勾选状态与反思内容会自动保存在本机浏览器中；更换开始日期只重新计算日期，不会清除记录。导出的 TXT 可作为每日复盘存档。</footer>
+</div>
+<div id="savedTip">已自动保存</div>
+
+<script>
+const KEY = 'cet6_15day_plan_v1';
+
+const plan = [
+  {day:1,focus:"建立框架 · 现象分析类作文",tasks:[
+    {c:"高频词",m:30,t:"背诵 50–100 个真题高频词（动词 / 形容词 / 态度词）"},
+    {c:"听力",m:35,t:"一套真题听力精听，标注没听懂的地方，复盘信号词"},
+    {c:"阅读",m:40,t:"2 篇仔细阅读，练习先题后文 + 定位同义替换"},
+    {c:"写作",m:20,t:"背诵【现象分析类】作文模板，默写框架"},
+    {c:"收尾",m:0,t:"整理错题，记录生词"}
+  ]},
+  {day:2,focus:"文化类翻译 · 主干优先",tasks:[
+    {c:"高频词",m:30,t:"复习昨日单词 + 新词 50–100"},
+    {c:"听力",m:35,t:"一套真题听力精听，练习选项预读技巧"},
+    {c:"阅读",m:40,t:"2 篇仔细阅读，复盘定位陷阱"},
+    {c:"翻译",m:20,t:"积累文化类翻译词组，学习主干优先翻译法"},
+    {c:"收尾",m:0,t:"回看错题"}
+  ]},
+  {day:3,focus:"观点论述类模板 · 转折考点",tasks:[
+    {c:"高频词",m:30,t:"滚动复习旧词 + 新词"},
+    {c:"听力",m:35,t:"一套真题听力，重点抓 but / however 等转折考点"},
+    {c:"阅读",m:40,t:"2 篇仔细阅读"},
+    {c:"写作",m:20,t:"背诵【观点论述类】模板，套用主题写 1 段开头结尾"},
+    {c:"收尾",m:0,t:"错题复盘"}
+  ]},
+  {day:4,focus:"科技类翻译 · 难词替换",tasks:[
+    {c:"高频词",m:30,t:"滚动复习旧词 + 新词"},
+    {c:"听力",m:35,t:"一套真题听力，练习视听一致判断"},
+    {c:"阅读",m:40,t:"2 篇仔细阅读"},
+    {c:"翻译",m:20,t:"积累科技类翻译词组，练习难词简单替换"},
+    {c:"收尾",m:0,t:"错题复盘"}
+  ]},
+  {day:5,focus:"整合模板 · 尝试完整作文",tasks:[
+    {c:"高频词",m:30,t:"滚动复习旧词 + 新词"},
+    {c:"听力",m:35,t:"一套真题听力"},
+    {c:"阅读",m:40,t:"2 篇仔细阅读"},
+    {c:"写作",m:20,t:"整合两套模板，尝试完整写一篇作文"},
+    {c:"收尾",m:0,t:"错题复盘"}
+  ]},
+  {day:6,focus:"经济 / 社会类词组 · 完整翻译",tasks:[
+    {c:"高频词",m:30,t:"滚动复习旧词 + 新词"},
+    {c:"听力",m:35,t:"一套真题听力"},
+    {c:"阅读",m:40,t:"2 篇仔细阅读"},
+    {c:"翻译",m:20,t:"积累经济 / 社会类词组，完整翻译 1 小段真题翻译"},
+    {c:"收尾",m:0,t:"错题复盘"}
+  ]},
+  {day:7,focus:"阶段复盘 · 查漏补缺",tasks:[
+    {c:"高频词",m:30,t:"集中复盘前 6 天所有生词"},
+    {c:"听力",m:30,t:"重听之前错题对应的听力片段"},
+    {c:"阅读",m:30,t:"回看阅读错题，重新梳理同义替换"},
+    {c:"写作+翻译",m:30,t:"默写两套作文模板，翻看全部翻译词组笔记"},
+    {c:"提醒",m:0,t:"不做新题，只复盘，查漏补缺"}
+  ]},
+  {day:8,focus:"新真题听力 · 熟练套模板",tasks:[
+    {c:"高频词",m:30,t:"滚动复习旧词 + 新词"},
+    {c:"听力",m:35,t:"一套新真题听力"},
+    {c:"阅读",m:40,t:"2 篇仔细阅读"},
+    {c:"写作",m:20,t:"再练一篇作文，熟练套用模板"},
+    {c:"收尾",m:0,t:"错题复盘"}
+  ]},
+  {day:9,focus:"完整翻译 · 抓主干",tasks:[
+    {c:"高频词",m:30,t:"滚动复习旧词 + 新词"},
+    {c:"听力",m:35,t:"一套真题听力"},
+    {c:"阅读",m:40,t:"2 篇仔细阅读"},
+    {c:"翻译",m:20,t:"做 1 篇完整真题翻译，练习抓主干"},
+    {c:"收尾",m:0,t:"错题复盘"}
+  ]},
+  {day:10,focus:"打磨模板 · 专属替换句型",tasks:[
+    {c:"高频词",m:30,t:"滚动复习旧词 + 新词"},
+    {c:"听力",m:35,t:"一套真题听力"},
+    {c:"阅读",m:40,t:"2 篇仔细阅读"},
+    {c:"写作",m:20,t:"打磨模板，整理自己专属替换句型"},
+    {c:"收尾",m:0,t:"错题复盘"}
+  ]},
+  {day:11,focus:"复盘卡壳表达 · 翻译巩固",tasks:[
+    {c:"高频词",m:30,t:"滚动复习旧词 + 新词"},
+    {c:"听力",m:35,t:"一套真题听力"},
+    {c:"阅读",m:40,t:"2 篇仔细阅读"},
+    {c:"翻译",m:20,t:"复盘之前翻译错题，记牢容易卡壳的表达"},
+    {c:"收尾",m:0,t:"错题复盘"}
+  ]},
+  {day:12,focus:"限时作文 · 模拟考场速度",tasks:[
+    {c:"高频词",m:30,t:"滚动复习旧词 + 新词"},
+    {c:"听力",m:35,t:"一套真题听力"},
+    {c:"阅读",m:40,t:"2 篇仔细阅读"},
+    {c:"写作",m:20,t:"限时完整写一篇作文，模拟考场速度"},
+    {c:"收尾",m:0,t:"错题复盘"}
+  ]},
+  {day:13,focus:"全量回顾 · 回看错题本",tasks:[
+    {c:"高频词",m:30,t:"大量回顾全部高频生词"},
+    {c:"听力",m:30,t:"选一套真题听力保持手感"},
+    {c:"阅读",m:30,t:"1 篇仔细阅读即可，不大量刷题"},
+    {c:"写作+翻译",m:30,t:"默写模板、翻看翻译词组笔记"},
+    {c:"提醒",m:0,t:"重点：回看所有错题本"}
+  ]},
+  {day:14,focus:"维持语感 · 调整作息",tasks:[
+    {c:"高频词",m:30,t:"过一遍高频词清单"},
+    {c:"听力",m:25,t:"重听之前容易错的听力片段"},
+    {c:"阅读",m:25,t:"翻看阅读错题、同义替换笔记"},
+    {c:"写作+翻译",m:30,t:"默写模板，熟读翻译常用表达"},
+    {c:"提醒",m:0,t:"不刷新题，维持语感，调整作息"}
+  ]},
+  {day:15,focus:"考前轻量 · 准备证件早休息",tasks:[
+    {c:"高频词",m:20,t:"快速浏览高频词"},
+    {c:"听力",m:20,t:"随便听一套熟悉的听力磨耳朵"},
+    {c:"写作+翻译",m:40,t:"反复默写作文模板，熟读翻译笔记"},
+    {c:"提醒",m:0,t:"不做题、不纠结难题；准备证件，早点休息"}
+  ]}
+];
+
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0')}
+function todayISO(){const d=new Date();return iso(new Date(d.getTime()-d.getTimezoneOffset()*60000))}
+function parseDate(s){return new Date(s+"T00:00:00")}
+function addDays(s,n){const d=parseDate(s);d.setDate(d.getDate()+n);return d}
+function formatDate(d){const w=["日","一","二","三","四","五","六"];return String(d.getMonth()+1).padStart(2,'0')+"/"+String(d.getDate()).padStart(2,'0')+" 周"+w[d.getDay()]}
+function taskId(day,idx){return "d"+day+"t"+idx}
+function catClass(c){return {"高频词":"word","听力":"listen","阅读":"read","写作":"write","翻译":"trans","写作+翻译":"mix","收尾":"tail","提醒":"tail"}[c]||"tail"}
+function sumMin(d){return d.tasks.reduce((s,t)=>s+t.m,0)}
+function dayISO(day){return iso(addDays(state.startDate,day-1))}
+
+function load(){
+  try{const raw=localStorage.getItem(KEY);return raw?JSON.parse(raw):null}catch(e){return null}
+}
+let state=load()||{startDate:todayISO(),checks:{},notes:{}};
+if(!state.startDate)state.startDate=todayISO();
+if(!state.checks)state.checks={};
+if(!state.notes)state.notes={};
+
+let saveTimer=null;
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+  const tip=document.getElementById('savedTip');
+  tip.classList.add('show');
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>tip.classList.remove('show'),1200);
+}
+
+function autoGrow(el){el.style.height='auto';el.style.height=Math.max(78,el.scrollHeight)+'px'}
+function doneCount(d){return d.tasks.reduce((s,_,i)=>s+(state.checks[taskId(d.day,i)]?1:0),0)}
+
+function render(){
+  document.getElementById('startDate').value=state.startDate;
+  const today=todayISO();
+  const html=plan.map(d=>{
+    const done=doneCount(d);
+    const pct=Math.round(done/d.tasks.length*100);
+    const isToday=dayISO(d.day)===today;
+    const tasks=d.tasks.map((t,i)=>{
+      const id=taskId(d.day,i);
+      const checked=!!state.checks[id];
+      return '<label class="task'+(checked?' done':'')+'">'+
+        '<input type="checkbox" data-id="'+id+'"'+(checked?' checked':'')+'>'+
+        '<span class="cat '+catClass(t.c)+'">'+t.c+'</span>'+
+        (t.m?'<span class="time">'+t.m+'min</span>':'')+
+        '<span class="txt">'+t.t+'</span></label>';
+    }).join('');
+    return '<tr data-day="'+d.day+'"'+(isToday?' class="today"':'')+'>'+
+      '<td class="day-cell"><div class="day-num">Day '+d.day+(isToday?'<em>今天</em>':'')+'</div>'+
+        '<div class="day-date">'+formatDate(addDays(state.startDate,d.day-1))+'</div>'+
+        '<div class="day-min">'+sumMin(d)+' min</div></td>'+
+      '<td class="focus-cell">'+d.focus+'</td>'+
+      '<td class="task-cell">'+tasks+'</td>'+
+      '<td class="note-cell"><textarea data-note="'+d.day+'" placeholder="今天完成了什么？哪里卡壳？明天怎么调整？"></textarea></td>'+
+      '<td class="prog-cell'+(done===d.tasks.length?' full':'')+'">'+
+        '<div class="pbar"><i style="width:'+pct+'%"></i></div>'+
+        '<span class="pnum">'+done+'/'+d.tasks.length+'</span></td></tr>';
+  }).join('');
+  const body=document.getElementById('planBody');
+  body.innerHTML=html;
+  body.querySelectorAll('textarea[data-note]').forEach(el=>{
+    el.value=state.notes[el.dataset.note]||'';
+    autoGrow(el);
+  });
+  updateStats();
+}
+
+function updateStats(){
+  const total=plan.reduce((s,d)=>s+d.tasks.length,0);
+  const completed=plan.reduce((s,d)=>s+doneCount(d),0);
+  const days=plan.filter(d=>doneCount(d)===d.tasks.length).length;
+  const notes=plan.filter(d=>(state.notes[d.day]||'').trim()).length;
+  const pct=Math.round(completed/total*100);
+  document.getElementById('statTasks').textContent=completed+'/'+total;
+  document.getElementById('statDays').textContent=days+'/15';
+  document.getElementById('statNotes').textContent=notes+'/15';
+  document.getElementById('statPercent').textContent=pct+'%';
+  document.getElementById('overallBar').style.width=pct+'%';
+  document.getElementById('overallText').textContent=completed+' / '+total+' 项任务';
+}
+
+function refreshDay(day){
+  const d=plan.find(x=>x.day===day);
+  const done=doneCount(d);
+  const pct=Math.round(done/d.tasks.length*100);
+  const row=document.querySelector('tr[data-day="'+day+'"]');
+  const cell=row.querySelector('.prog-cell');
+  cell.innerHTML='<div class="pbar"><i style="width:'+pct+'%"></i></div><span class="pnum">'+done+'/'+d.tasks.length+'</span>';
+  cell.classList.toggle('full',done===d.tasks.length);
+  row.querySelectorAll('.task').forEach((lab,i)=>lab.classList.toggle('done',!!state.checks[taskId(day,i)]));
+  updateStats();
+}
+
+document.getElementById('planBody').addEventListener('change',e=>{
+  if(e.target.matches('input[type=checkbox][data-id]')){
+    state.checks[e.target.dataset.id]=e.target.checked;
+    const day=parseInt(e.target.dataset.id.match(/^d(\d+)/)[1],10);
+    refreshDay(day);
+    save();
+  }
+});
+document.getElementById('planBody').addEventListener('input',e=>{
+  if(e.target.matches('textarea[data-note]')){
+    state.notes[e.target.dataset.note]=e.target.value;
+    autoGrow(e.target);
+    updateStats();
+    save();
+  }
+});
+
+document.getElementById('startDate').addEventListener('change',e=>{
+  if(!e.target.value)return;
+  state.startDate=e.target.value;
+  render();
+  save();
+});
+
+document.getElementById('todayBtn').addEventListener('click',()=>{
+  const row=document.querySelector('tr.today');
+  if(!row){alert('今天不在当前 15 天计划范围内，可以调整开始日期。');return}
+  row.scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+
+document.getElementById('exportBtn').addEventListener('click',()=>{
+  const lines=[];
+  lines.push('六级 15 天冲刺学习记录');
+  lines.push('开始日期：'+state.startDate);
+  lines.push('导出时间：'+new Date().toLocaleString('zh-CN'));
+  lines.push('');
+  plan.forEach(d=>{
+    lines.push('Day '+d.day+' · '+formatDate(addDays(state.startDate,d.day-1))+' · '+d.focus);
+    const done=[],pending=[];
+    d.tasks.forEach((t,i)=>{
+      const line='['+t.c+(t.m?' '+t.m+'min':'')+'] '+t.t;
+      (state.checks[taskId(d.day,i)]?done:pending).push(line);
+    });
+    lines.push('完成：'+done.length+'/'+d.tasks.length);
+    done.forEach(x=>lines.push('  [x] '+x));
+    pending.forEach(x=>lines.push('  [ ] '+x));
+    lines.push('反思：'+((state.notes[d.day]||'').trim()||'（未填写）'));
+    lines.push('');
+  });
+  const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='六级冲刺学习记录_'+todayISO()+'.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!confirm('确定清空所有勾选和反思记录吗？此操作不可恢复。'))return;
+  state={startDate:state.startDate,checks:{},notes:{}};
+  render();
+  save();
+});
+
+render();
+</script>
+</body>
+</html>
